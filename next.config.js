@@ -8,12 +8,6 @@ const manifest = require('./manifest.js');
 
 fs.writeFileSync('./public/manifest.json', JSON.stringify(manifest, null, 1));
 
-if (process.env.SECRETS_JSON) {
-    // SECRETS_JSON is provided by Github Actions Workflow
-    console.log('GitHub secrets:');
-    console.log(JSON.parse(process.env.SECRETS_JSON));
-}
-
 const publicEnv = ['.env', '.env.production'].reduce(
     (acc, f) =>
         acc.concat(
