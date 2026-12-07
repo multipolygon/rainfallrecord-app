@@ -20,6 +20,7 @@ import MonthsChart from '../components/location/MonthsChart';
 import YearsChart from '../components/location/YearsChart';
 import YearTabs from '../components/location/YearTabs';
 import Footer from '../components/location/Footer';
+import { DISABLE_SIGN_UP, NO_SIGN_UP_NOTE } from '../src/flags';
 
 const modes = {
     precipitation: 'Rainfall',
@@ -178,10 +179,16 @@ export default () => {
                         <P>
                             Data will not be saved!
                             <br />
-                            <Link href="/user" as="/user">
-                                Log in or sign up
-                            </Link>{' '}
-                            to start your own location record.
+                            {DISABLE_SIGN_UP ? (
+                                NO_SIGN_UP_NOTE
+                            ) : (
+                                <>
+                                    <Link href="/user" as="/user">
+                                        Log in or sign up
+                                    </Link>{' '}
+                                    to start your own location record.
+                                </>
+                            )}
                         </P>
                     )}
                     {id !== null && !isDemo && (

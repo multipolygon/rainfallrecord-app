@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import queryString from 'query-string';
 import { UserContext } from './User';
 import Link from './Link';
+import { DISABLE_SIGN_UP } from '../src/flags';
 
 export default function Nav() {
     const router = useRouter();
@@ -42,7 +43,7 @@ export default function Nav() {
                         (user === null && '[Loading]') ||
                         (user === false && '[Offline]') ||
                         (user && user.username) ||
-                        'Log In / Sign Up'
+                        (DISABLE_SIGN_UP ? 'Log In' : 'Log In / Sign Up')
                     }
                 </UserContext.Consumer>
             </Link>

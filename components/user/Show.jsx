@@ -10,6 +10,7 @@ import UserFormDialog from './UserFormDialog';
 import UserFeedbackFormDialog from '../UserFeedbackFormDialog';
 import ActionButton from '../ActionButton';
 import { ContentBox, H2, H3, P } from '../Typography';
+import { DISABLE_NEW_LOCATIONS, NO_NEW_LOCATIONS_NOTE } from '../../src/flags';
 
 export default function UserShow({ user, setUser }) {
     const router = useRouter();
@@ -67,9 +68,10 @@ export default function UserShow({ user, setUser }) {
                 </Alert>
             )}
             <H3>Location Records</H3>
+            {DISABLE_NEW_LOCATIONS && <P>{NO_NEW_LOCATIONS_NOTE}</P>}
             <ContentBox>
-                <LocationFormDialog onSave={onSaveLocation} />
-                {user.locations.length === 0 && (
+                {!DISABLE_NEW_LOCATIONS && <LocationFormDialog onSave={onSaveLocation} />}
+                {!DISABLE_NEW_LOCATIONS && user.locations.length === 0 && (
                     <>
                         <br />
                         <br />

@@ -5,7 +5,9 @@ import Button from '@material-ui/core/Button';
 import Box from '@material-ui/core/Box';
 import Link from '../components/Link';
 import Layout from '../components/Layout';
+import Alert from '@material-ui/lab/Alert';
 import { ContentBox, H2, P } from '../components/Typography';
+import { DISABLE_SIGN_UP, NO_SIGN_UP_NOTE } from '../src/flags';
 
 export default function Index() {
     return (
@@ -25,6 +27,11 @@ export default function Index() {
                         </Box>
                     </Grid>
                     <Grid item xs={12} sm={8}>
+                        {DISABLE_SIGN_UP && (
+                            <Box mt={2.5}>
+                                <Alert severity="info">{NO_SIGN_UP_NOTE}</Alert>
+                            </Box>
+                        )}
                         <H2>Free and No Ads!</H2>
                         <P>
                             You can create a record-sheet on this website for your own rainfall and
@@ -101,10 +108,6 @@ export default function Index() {
                             choose <em>Add to Home Screen</em>. For Android, tap the menu icon (
                             <span className="mdi mdi-dots-vertical" />) at the top-right then choose{' '}
                             <em>Add To Home screen</em>.
-                        </P>
-                        <H2>Feedback and Support</H2>
-                        <P>
-                            Please email <em>multipolygon@gmail.com</em>
                         </P>
                     </Grid>
                 </Grid>
